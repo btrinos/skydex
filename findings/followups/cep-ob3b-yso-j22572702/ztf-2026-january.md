@@ -20,14 +20,10 @@ reported_to: "not yet"
 
 Ajinkya Mulay reported that the young star 2MASS J22572702+6241074 in Cep OB3b brightened by 2.42 magnitudes in ZTF's red filter from 2019 to 2025. The last measurements in that data release were on October 21, 2025. In the next 90 days, the median brightness at the same position fell by **17% in red** and **28% in green** compared with the preceding 90 days. The source varied within both intervals. [Original Skydex finding](https://skydex.org/cep-ob3b-yso-j22572702)
 
-| ZTF filter | Earlier / later observing nights | Earlier median (mag) | Later median (mag) | Fading (mag), approximate 95% interval |
-| --- | ---: | ---: | ---: | --- |
-| Red (*r*) | 32 / 16 | 16.601 | 16.805 | +0.20 (0.09 to 0.36) |
-| Green (*g*) | 30 / 15 | 18.955 | 19.314 | +0.36 (0.27 to 0.54) |
+- **Red filter.** The median changed from 16.601 mag across 32 nights to 16.805 mag across 16 nights, a fading of 0.20 mag (approximate 95% interval, 0.09 to 0.36).
+- **Green filter.** The median changed from 18.955 mag across 30 nights to 19.314 mag across 15 nights, a fading of 0.36 mag (approximate 95% interval, 0.27 to 0.54).
 
-![Nightly red and green magnitudes from July 2025 to January 2026. Both later medians are fainter.](assets/ztf-2026-january/lightcurve.png)
-
-Each point is one UTC night's median. Brighter points are higher on each axis. The horizontal lines show the medians on either side of the October 22 cutoff. The usable observations span July 25–October 21, 2025 and October 24, 2025–January 19, 2026. The intervals in the table resample occupied 10-day blocks within each window 5,000 times. They describe sampling uncertainty in the difference between medians.
+The usable observations span July 25–October 21, 2025 and October 24, 2025–January 19, 2026. Each point in the figure is one UTC night's median, with brighter points higher on each axis. The horizontal lines show the medians on either side of the October 22 cutoff. The quoted intervals describe sampling uncertainty in their difference by resampling occupied 10-day blocks within each window 5,000 times. [View the nightly light curve (PNG)](https://raw.githubusercontent.com/macrogrants/skydex/8dc31591eedb815bdbd8afbf8a58d14c6c409661/findings/followups/cep-ob3b-yso-j22572702/assets/ztf-2026-january/lightcurve.png)
 
 ## Checks and limits
 
@@ -40,10 +36,10 @@ Each point is one UTC night's median. Brighter points are higher on each axis. T
 
 ZTF observed the field with the Samuel Oschin Telescope at Palomar. NASA/IPAC IRSA serves the science images, masks and DR24 comparison-star catalog. Before measuring the later images we fixed the two 90-day windows, the field, the image-quality cuts and the comparison stars. Of 114 green and red exposures on field 831, CCD 9, quadrant 3, 94 passed the cuts of zero image flags, seeing at most 2.8 arcsec and a limiting magnitude of at least 19.5. The table includes all 20 excluded exposures. [IRSA image archive and cutout API](https://irsa.ipac.caltech.edu/docs/program_interface/ztf_api.html) · [ZTF data products and mask definitions](https://irsa.ipac.caltech.edu/data/ZTF/docs/ztf_pipelines_deliverables.pdf)
 
-We measured fixed sky positions in the science images with a three-pixel aperture and subtracted the median unmasked sky in an 8–12 pixel annulus. The exposure calibration uses the median offset from the comparison stars' DR24 magnitudes in the same filter. Each accepted exposure had at least five usable comparison stars. The table includes exposure IDs, dates, comparison-star measurements, catalog matches and a SHA-256 fingerprint of each accepted science/mask pixel pair. [Measurement table](code/ztf-2026-january/photometry.csv) · [Analysis script](code/ztf-2026-january/measure.py)
+We measured fixed sky positions in the science images with a three-pixel aperture and subtracted the median unmasked sky in an 8–12 pixel annulus. The exposure calibration uses the median offset from the comparison stars' DR24 magnitudes in the same filter. Each accepted exposure had at least five usable comparison stars. The table includes exposure IDs, dates, comparison-star measurements, catalog matches and a SHA-256 fingerprint of each accepted science/mask pixel pair. [Measurement table (CSV)](https://github.com/macrogrants/skydex/blob/8dc31591eedb815bdbd8afbf8a58d14c6c409661/findings/followups/cep-ob3b-yso-j22572702/code/ztf-2026-january/photometry.csv) · [Analysis script (Python)](https://github.com/macrogrants/skydex/blob/8dc31591eedb815bdbd8afbf8a58d14c6c409661/findings/followups/cep-ob3b-yso-j22572702/code/ztf-2026-january/measure.py)
 
-From the repository root, run the following with Python 3.11, NumPy 2.4.6, Astropy 8.0.3, Matplotlib 3.11.2 and curl. The script rebuilds the table from the archives, compares it with the submitted copy and draws the figure.
+From the repository root, run `python3 findings/followups/cep-ob3b-yso-j22572702/code/ztf-2026-january/measure.py --figure lightcurve.png` with Python 3.11, NumPy 2.4.6, Astropy 8.0.3, Matplotlib 3.11.2 and curl. The script rebuilds the table from the archives, compares it with the submitted copy and draws the figure.
 
-```sh
-python3 findings/followups/cep-ob3b-yso-j22572702/code/ztf-2026-january/measure.py --figure lightcurve.png
-```
+## Corrections
+
+2026-12-09 — Linked the archived figure, measurements and analysis script directly and reformatted the two filter measurements for the Skydex viewer.
